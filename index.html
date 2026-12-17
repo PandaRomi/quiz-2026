@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#140e0b" />
+  <title>Quiz</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✦%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=58" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+  <div id="ambient" class="ambient" aria-hidden="true">
+    <div class="ambient-wave ambient-wave-left">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="ambient-wave ambient-wave-right">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+  <main id="deck"></main>
+  <header class="chrome" id="chrome">
+    <div class="top">
+      <span class="brand">Quiz</span>
+      <span id="round"></span>
+      <span id="count"></span>
+    </div>
+    <div class="bottom">
+      <div class="tools">
+        <button type="button" data-action="help" aria-label="Hulp">?</button>
+        <button type="button" data-action="overview">Overzicht</button>
+      </div>
+      <div class="arrows">
+        <button type="button" data-action="prev" aria-label="Vorige slide">←</button>
+        <button type="button" data-action="next" aria-label="Volgende slide">→</button>
+      </div>
+    </div>
+  </header>
+  <div id="overview" class="overlay" aria-label="Alle slides"></div>
+  <div id="help" class="overlay" aria-label="Hulp">
+    <div class="sheet">
+      <div class="panel-head">
+        <h2>Bediening</h2>
+        <button type="button" data-action="close" aria-label="Sluiten">×</button>
+      </div>
+      <div class="help-grid">
+        <ul>
+          <li><span><kbd>→</kbd> klik of spatie</span><span>volgende</span></li>
+          <li><span><kbd>←</kbd></span><span>vorige</span></li>
+          <li><span>tweede klik</span><span>antwoord tonen</span></li>
+          <li><span><kbd>F</kbd></span><span>volledig scherm</span></li>
+          <li><span><kbd>O</kbd></span><span>alle slides</span></li>
+          <li><span><kbd>Home</kbd> <kbd>End</kbd></span><span>begin en einde</span></li>
+          <li><span><kbd>Esc</kbd></span><span>paneel sluiten</span></li>
+        </ul>
+        <div class="help-copy">
+          <h3>Aanpassen voor de avond</h3>
+          <p>Namen, vragen en media staan bovenaan <strong>js/slides.js</strong>.</p>
+          <p>Geluid komt uit <strong>assets/geluid</strong>. Eerst alleen het geluid. Een klik toont een vraagteken, de volgende het beeld.</p>
+          <p>AI-foto's staan in <strong>assets/ai</strong>. Vul <strong>antwoord</strong> in voor een onthulslide.</p>
+          <p>Muziekronde gebruikt de mp3's in <strong>assets/muziek</strong>. Kennis en extra momenten staan in datzelfde bestand.</p>
+          <button type="button" data-action="start">Naar de titel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <noscript>Deze presentatie heeft JavaScript nodig.</noscript>
+  <script src="js/slides.js?v=61"></script>
+  <script src="js/app.js?v=54"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Bronvideo's / foto's — niet nodig online
+assets/*.MOV
+assets/*.HEIC
+assets/geluid/*.MOV
+
+# Tussenclips (alleen de montage-bestanden worden gebruikt)
+assets/slap/a.mp4
+assets/slap/b.mp4
+assets/slap/c.mp4
+assets/slap/d.mp4
+assets/slap/list.txt
+assets/kaars/romi.mp4
+assets/kaars/robin.mp4
+assets/kaars/thibaut.mp4
+assets/kaars/list.txt
+
+.DS_Store
+**/.DS_Store
+.git
+.cursor
