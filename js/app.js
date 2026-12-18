@@ -41,6 +41,14 @@ function slideName(slide) {
       .join("")}</ol>`;
   }
 
+  function renderChoices(choices) {
+    if (!choices || !choices.length) return "";
+    const letters = "ABCDEFGH";
+    return `<ol class="choices">${choices
+      .map((choice, i) => `<li><b>${letters[i] || i + 1}</b><span>${esc(choice)}</span></li>`)
+      .join("")}</ol>`;
+  }
+
   function renderPlainList(items) {
     return `<ul class="plain-list">${items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
   }
@@ -163,6 +171,7 @@ function slideName(slide) {
       <h1 class="title${short ? " is-short" : ""}">${esc(slide.title)}</h1>
       ${media}
       ${slide.lead ? `<p class="lead">${esc(slide.lead)}</p>` : ""}
+      ${renderChoices(slide.choices)}
       ${renderSteps(slide.steps)}
       ${slide.fine ? `<p class="fine">${esc(slide.fine)}</p>` : ""}
       ${renderHeld(slide)}
@@ -238,15 +247,19 @@ function slideName(slide) {
   }
 
   function renderSnippet(slide) {
-    const short = slide.title.length < 32;
+    const team = QUIZ.teams[slide.team];
+    const names = team ? team.names.join(" · ") : "";
+    const buttons = (slide.clips || [])
+      .map(
+        (clip) =>
+          `<button type="button" class="snip" data-action="snippet" data-ms="${clip.ms}">${esc(clip.label)}</button>`
+      )
+      .join("");
     return `
-      ${kicker(slide)}
-      <h1 class="title${short ? " is-short" : ""}">${esc(slide.title)}</h1>
-      <div class="snippet-controls">
-        <button type="button" class="snip" data-action="snippet" data-ms="500">0,5 s</button>
-        <button type="button" class="snip" data-action="snippet" data-ms="2000">2 s</button>
-        <button type="button" class="snip" data-action="snippet" data-ms="5000">5 s</button>
-      </div>
+      <p class="kicker snip-team" style="--team:${team ? team.color : "var(--accent)"}">${esc(slide.kicker || "")}</p>
+      ${names ? `<p class="snip-names">${esc(names)}</p>` : ""}
+      <h1 class="title is-short">${esc(slide.title)}</h1>
+      <div class="snippet-controls">${buttons}</div>
       ${renderHeld(slide)}
     `;
   }
@@ -261,6 +274,14 @@ function slideName(slide) {
   }
 
   function renderPhoto(slide) {
+    if (slide.bare) {
+      return `
+        <div class="stage is-bare">
+          <img class="shot" data-src="${esc(slide.src)}" alt="" />
+          <div class="placeholder"><span></span></div>
+        </div>
+      `;
+    }
     return `
       ${kicker(slide)}
       <div class="stage">
@@ -374,10 +395,12 @@ function slideName(slide) {
 
   function renderSlide(slide, i) {
     const inner = (RENDER[slide.layout] || renderQuestion)(slide);
-    const pending = slide.layout === "proof" || slide.layout === "photo" || slide.src || slide.video ? " no-media" : "";
+    const pending = slide.layout === "proof" || slide.layout === "photo" || (slide.src && slide.layout !== "snippet") || slide.video ? " no-media" : "";
     const gated = slide.gated ? " is-gated" : "";
     const swap = slide.swap ? " is-swap" : "";
-    return `<section class="slide layout-${slide.layout}${gated}${swap}${pending}" data-i="${i}" data-gated="${slide.gated ? "true" : "false"}" data-confirm="${slide.confirm ? "true" : "false"}" data-swap="${slide.swap ? "true" : "false"}" data-boom="${slide.boom ? "true" : "false"}" data-music="${slide.music ? "true" : "false"}" data-film="${slide.video || slide.src ? "true" : "false"}" data-transition="${slide.transition || "fade"}" style="${themeStyle(slide.theme)}">
+    const bare = slide.bare ? " is-bare" : "";
+    const film = !slide.bare && slide.layout !== "snippet" && slide.layout !== "photo" && Boolean(slide.video || slide.src);
+    return `<section class="slide layout-${slide.layout}${gated}${swap}${bare}${pending}" data-i="${i}" data-gated="${slide.gated ? "true" : "false"}" data-confirm="${slide.confirm ? "true" : "false"}" data-swap="${slide.swap ? "true" : "false"}" data-boom="${slide.boom ? "true" : "false"}" data-music="${slide.music ? "true" : "false"}" data-film="${film ? "true" : "false"}" data-transition="${slide.transition || "fade"}" style="${themeStyle(slide.theme)}">
       <div class="mesh" aria-hidden="true"></div>
       ${slide.watermark ? `<div class="watermark" aria-hidden="true">${esc(slide.watermark)}</div>` : ""}
       <div class="inner">${inner}</div>
@@ -670,6 +693,20 @@ function slideName(slide) {
     if (slide && slide.dataset.film === "true" && !slide.classList.contains("is-film")) {
       slide.classList.add("is-film");
       playInlineVideo(slide);
+      holdSwap();
+      return;
+    }
+    if (slide && slide.classList.contains("layout-snippet") && slide.dataset.confirm === "true" && !slide.classList.contains("revealed")) {
+      if (!slide.classList.contains("is-asking")) {
+        slide.classList.add("is-asking");
+        syncSwap(slide);
+        snippet.reveal(slide);
+        holdSwap();
+        return;
+      }
+      slide.classList.remove("is-asking");
+      slide.classList.add("revealed");
+      syncSwap(slide);
       holdSwap();
       return;
     }
@@ -1184,55 +1221,126 @@ function slideName(slide) {
     let audio = null;
     let stopTimer = 0;
     let activeBtn = null;
+    let token = 0;
+
+    function player() {
+      if (!audio) {
+        audio = new Audio();
+        audio.preload = "auto";
+      }
+      return audio;
+    }
 
     function clear() {
+      token += 1;
       window.clearTimeout(stopTimer);
       stopTimer = 0;
+      if (audio) {
+        audio.onended = null;
+        audio.pause();
+      }
       if (activeBtn) {
         activeBtn.classList.remove("is-on");
         activeBtn = null;
       }
-      if (audio) {
-        audio.pause();
-        audio.currentTime = 0;
-      }
       duckMusicFor(activeSlide(), false);
+    }
+
+    function arm(src, from, onReady) {
+      const el = player();
+      const href = encodeURI(src);
+      const playToken = token;
+      const start = () => {
+        if (playToken !== token) return;
+        const kick = () => {
+          if (playToken !== token) return;
+          onReady(el, playToken);
+        };
+        if (!from || from <= 0.05) {
+          try {
+            el.currentTime = 0;
+          } catch (err) {
+            /* ignore */
+          }
+          kick();
+          return;
+        }
+        const giveUp = window.setTimeout(kick, 400);
+        el.addEventListener(
+          "seeked",
+          () => {
+            window.clearTimeout(giveUp);
+            kick();
+          },
+          { once: true }
+        );
+        try {
+          el.currentTime = from;
+        } catch (err) {
+          window.clearTimeout(giveUp);
+          kick();
+        }
+      };
+      if (el.dataset.track !== src) {
+        el.dataset.track = src;
+        el.src = href;
+        el.addEventListener("canplay", start, { once: true });
+        el.load();
+      } else start();
     }
 
     function play(button) {
       const slide = button.closest(".slide");
-      const src = QUIZ.slides[Number(slide?.dataset.i)]?.src;
+      const data = QUIZ.slides[Number(slide?.dataset.i)];
+      const src = data?.src;
       const ms = Number(button.dataset.ms);
+      const from = Number(data?.start) || 0;
       if (!slide || !src || !ms) return;
       clear();
-      if (!audio) audio = new Audio();
-      const href = encodeURI(src);
-      if (audio.dataset.track !== src) {
-        audio.dataset.track = src;
-        audio.src = href;
-        audio.load();
-      }
       activeBtn = button;
       button.classList.add("is-on");
       duckMusicFor(slide, true);
-      const start = () => {
-        if (activeBtn !== button) return;
-        audio.currentTime = 0;
-        audio.play().catch(() => clear());
+      arm(src, from, (el, playToken) => {
+        const playing = el.play();
+        if (playing) {
+          playing.catch(() => {
+            if (playToken === token) clear();
+          });
+        }
         stopTimer = window.setTimeout(() => {
-          if (activeBtn !== button) return;
-          audio.pause();
-          button.classList.remove("is-on");
-          activeBtn = null;
+          if (playToken !== token) return;
+          el.pause();
+          if (activeBtn === button) {
+            button.classList.remove("is-on");
+            activeBtn = null;
+          }
           duckMusicFor(slide, false);
         }, ms);
-      };
-      if (audio.readyState >= 2) start();
-      else audio.addEventListener("canplay", start, { once: true });
-      audio.play().catch(() => {});
+      });
     }
 
-    return { play, clear };
+    function reveal(slideEl) {
+      const data = QUIZ.slides[Number(slideEl?.dataset.i)];
+      const src = data?.src;
+      const from = Number(data?.start) || 0;
+      if (!slideEl || !src) return;
+      clear();
+      duckMusicFor(slideEl, true);
+      arm(src, from, (el, playToken) => {
+        el.onended = () => {
+          if (playToken !== token) return;
+          duckMusicFor(slideEl, false);
+        };
+        const playing = el.play();
+        if (playing) {
+          playing.catch(() => {
+            if (playToken === token) duckMusicFor(slideEl, false);
+          });
+        }
+      });
+    }
+
+    return { play, clear, reveal };
   })();
 
   function listen() {

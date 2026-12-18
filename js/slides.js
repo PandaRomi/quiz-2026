@@ -3,9 +3,10 @@
 
    Teams            namen hieronder
    Geluid           assets/geluid/1.mp4 …  en het veld antwoord
-   AI-foto's        bestanden in assets/ai, veld antwoord voor een onthulslide
+   AI-foto's        assets/ai — verschijnen random tussen slides, zonder tekst
+   Kennis           KENNIS meerkeuze hieronder
    Extra momenten   { titel, tekst }   (verschijnen vlak voor de puzzel)
-   Muziek ronde     bestanden in MUZIEK / assets/muziek/
+   Muziek ronde     LIEDJES hieronder, bestanden in assets/muziek/
    Achtergrond      MUZIEK_AAN + music: true/false of "naam.mp3"
 */
 
@@ -40,6 +41,35 @@
     "Temper City - Self Aware (Official Video).mp3",
   ];
 
+  // Eerste fragment = meeste punten. Puntentelling blijft offline op score.html.
+  const FRAGMENTEN = [
+    { ms: 200, label: "0,2 s", punten: 5 },
+    { ms: 500, label: "0,5 s", punten: 5 },
+    { ms: 2000, label: "2 s", punten: 2 },
+    { ms: 8000, label: "8 s", punten: 1 },
+  ];
+
+  // start slaat stille seconden aan het begin over, zodat 0,5 s echt muziek is.
+  const TEAM1_LIEDJES = [
+    { titel: "Under the Bridge", artiest: "Red Hot Chili Peppers", bestand: "Red Hot Chili Peppers - Under The Bridge [Official Music Video].mp3", start: 1.12 },
+    { titel: "Don't Stop Believin'", artiest: "Journey", bestand: "Journey - Don't Stop Believin' (Lyrics).mp3", start: 0 },
+    { titel: "All Star", artiest: "Smash Mouth", bestand: "Smash Mouth - All Star (Lyrics).mp3", start: 0.42 },
+    { titel: "Undressed", artiest: "sombr", bestand: "sombr - undressed (Lyrics) i don't wanna get undressed for a new person.mp3", start: 0 },
+    { titel: "Denk maar niet aan morgen", artiest: "Bazart", bestand: "BAZART - Denk Maar Niet Aan Morgen (lyric video).mp3", start: 0 },
+    { titel: "Better Now", artiest: "Post Malone", bestand: "Post Malone - Better Now (Lyrics).mp3", start: 0 },
+    { titel: "The Nights", artiest: "Avicii", bestand: "Avicii - The Nights (Lyrics) my father told me.mp3", start: 1.8 },
+  ];
+
+  const TEAM2_LIEDJES = [
+    { titel: "Wonderwall", artiest: "Oasis", bestand: "Oasis - Wonderwall (Lyrics).mp3", start: 0.52 },
+    { titel: "Under Pressure", artiest: "Queen & David Bowie", bestand: "David Bowie - Under Pressure【歌詞和訳 Japanese Lyrics Lyrics Video 日本語字幕】.mp3", start: 0.78 },
+    { titel: "Dreams", artiest: "Fleetwood Mac", bestand: "Fleetwood Mac - Dreams (Lyrics).mp3", start: 0.42 },
+    { titel: "The A Team", artiest: "Ed Sheeran", bestand: "Ed Sheeran - The A Team (Lyric Video).mp3", start: 0 },
+    { titel: "Noodgeval", artiest: "Goldband", bestand: "Goldband - Noodgeval (LYRICS) from the Roosters trailer song.mp3", start: 0 },
+    { titel: "God's Plan", artiest: "Drake", bestand: "Drake – God's Plan (Lyrics).mp3", start: 0 },
+    { titel: "Pray for Me", artiest: "The Weeknd & Kendrick Lamar", bestand: "The Weeknd, Kendrick Lamar - Pray For Me (Lyrics).mp3", start: 0.76 },
+  ];
+
   const GELUID = [
     "IMG_3660",
     "IMG_3662",
@@ -55,10 +85,53 @@
   GELUID[8].bestand += "?v=2";
 
   const AI = [
-    { bestand: "assets/ai/9449e650-458e-4355-b8c4-05cab9e4acd8.png", antwoord: "" },
-    { bestand: "assets/ai/8041e41c-709f-4baa-955d-1916a5c5d3f6.png", antwoord: "" },
-    { bestand: "assets/ai/bb0cbcbe-1aa2-435b-93e7-0010ff46a2e7.png", antwoord: "" },
-    { bestand: "assets/ai/ab676bb6-eb38-418f-8945-54d0507e74a2.png", antwoord: "" },
+    "assets/ai/9449e650-458e-4355-b8c4-05cab9e4acd8.png",
+    "assets/ai/8041e41c-709f-4baa-955d-1916a5c5d3f6.png",
+    "assets/ai/bb0cbcbe-1aa2-435b-93e7-0010ff46a2e7.png",
+    "assets/ai/ab676bb6-eb38-418f-8945-54d0507e74a2.png",
+  ];
+
+  const KENNIS = [
+    {
+      vraag: "Welk land heeft de meeste buurlanden?",
+      keuzes: ["China", "Rusland", "Brazilië", "Duitsland"],
+      antwoord: "China",
+    },
+    {
+      vraag: "Hoeveel sterren staan er op de vlag van de Europese Unie?",
+      keuzes: ["12", "15", "27", "28"],
+      antwoord: "12",
+    },
+    {
+      vraag: "Welke planeet draait het snelst om haar as?",
+      keuzes: ["Aarde", "Mars", "Jupiter", "Mercurius"],
+      antwoord: "Jupiter",
+    },
+    {
+      vraag: "In welk land staat de Machu Picchu?",
+      keuzes: ["Chili", "Bolivia", "Peru", "Ecuador"],
+      antwoord: "Peru",
+    },
+    {
+      vraag: "Wat is de chemische formule van tafelzout?",
+      keuzes: ["H2O", "CO2", "NaCl", "O2"],
+      antwoord: "NaCl",
+    },
+    {
+      vraag: "Welke Belgische stad heet ook wel de Metropool?",
+      keuzes: ["Gent", "Antwerpen", "Brussel", "Luik"],
+      antwoord: "Antwerpen",
+    },
+    {
+      vraag: "Hoeveel tanden heeft een volwassen mens normaal?",
+      keuzes: ["28", "30", "32", "36"],
+      antwoord: "32",
+    },
+    {
+      vraag: "Welke componist werd doof maar bleef componeren?",
+      keuzes: ["Mozart", "Bach", "Beethoven", "Vivaldi"],
+      antwoord: "Beethoven",
+    },
   ];
 
   const EXTRA = [
@@ -205,7 +278,6 @@
       blurb: "Hoe hoger, hoe beter.",
       trap: "Jullie kozen toren bouwen.",
       lead: "Bouw de hoogste toren. Wie het hoogst komt, wint.",
-      src: "assets/toren.jpg",
     },
   ];
 
@@ -444,34 +516,25 @@
     layout: "section",
     theme: "acid",
     transition: "bloom",
-    round: "AI",
+    round: "Kennis",
     kicker: "Ronde 05",
-    title: "Mens, maar anders",
-    lead: "Een dier en een persoon door elkaar. Zeg wie je herkent.",
+    title: "Kennis",
+    lead: "Meerkeuze. Eén juist antwoord.",
     watermark: "05",
   });
 
-  AI.forEach((item, i) => {
+  KENNIS.forEach((item, i) => {
     add({
-      layout: "photo",
+      layout: "question",
       theme: "acid",
-      round: "AI",
-      kicker: `AI · ${pad(i + 1)}`,
-      src: item.bestand,
-      lead: "Welk dier zit in deze mens?",
-      placeholder: "Foto volgt",
+      round: "Kennis",
+      confirm: true,
+      swap: true,
+      kicker: `Kennis · ${pad(i + 1)}`,
+      title: item.vraag,
+      choices: item.keuzes,
+      number: item.antwoord,
     });
-    if (item.antwoord) {
-      add({
-        layout: "answer",
-        theme: "paper",
-        gated: true,
-        round: "AI",
-        kicker: "Antwoord",
-        echo: `Mix ${pad(i + 1)}`,
-        number: item.antwoord,
-      });
-    }
   });
 
   add({
@@ -517,25 +580,31 @@
     round: "Muziek",
     kicker: "Ronde 07",
     title: "Muziek",
-    lead: "Korte snipper. Welk nummer is het?",
+    lead: "Om de beurt. Korte snipper. Welk nummer is het?",
     watermark: "07",
   });
 
-  MUZIEK.forEach((file, i) => {
-    const label = String(file)
-      .replace(/\.mp3$/i, "")
-      .replace(/\s*\((?:Official(?: Lyric)? Video|Official Audio|Lyrics)\)\s*$/i, "")
-      .trim();
+  const liedjes = [];
+  for (let n = 0; n < Math.max(TEAM1_LIEDJES.length, TEAM2_LIEDJES.length); n += 1) {
+    if (TEAM1_LIEDJES[n]) liedjes.push({ ...TEAM1_LIEDJES[n], team: 0, beurt: n + 1 });
+    if (TEAM2_LIEDJES[n]) liedjes.push({ ...TEAM2_LIEDJES[n], team: 1, beurt: n + 1 });
+  }
+
+  liedjes.forEach((lied) => {
     add({
       layout: "snippet",
       theme: "news",
       round: "Muziek",
       confirm: true,
       swap: true,
-      kicker: `Muziek · ${pad(i + 1)}`,
+      kicker: `Team ${lied.team + 1} · ${pad(lied.beurt)}`,
       title: "Welk nummer?",
-      number: label,
-      src: `assets/muziek/${file}`,
+      number: lied.titel,
+      unit: lied.artiest,
+      team: lied.team,
+      clips: FRAGMENTEN,
+      start: lied.start || 0,
+      src: `assets/muziek/${lied.bestand}`,
     });
   });
 
@@ -561,6 +630,24 @@
     title: "Dat was hem.",
     lead: "Tot de volgende.",
     music: true,
+  });
+
+  const fotoPool = AI.slice();
+  for (let i = fotoPool.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fotoPool[i], fotoPool[j]] = [fotoPool[j], fotoPool[i]];
+  }
+  fotoPool.forEach((src) => {
+    const min = 3;
+    const max = Math.max(min, slides.length - 1);
+    const at = min + Math.floor(Math.random() * (max - min));
+    slides.splice(at, 0, {
+      layout: "photo",
+      theme: "acid",
+      bare: true,
+      src,
+      music: true,
+    });
   });
 
   const musicLayouts = new Set(["poster", "teams", "section", "lineup", "photo", "finale"]);
