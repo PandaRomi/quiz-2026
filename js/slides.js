@@ -3,7 +3,7 @@
 
    Teams            namen hieronder
    Geluid           assets/geluid/1.mp4 …  en het veld antwoord
-   AI-foto's        assets/ai — verschijnen random tussen slides, zonder tekst
+   AI-foto's        assets/ai — vaste plekken tussen de rondes, zonder tekst
    Kennis           KENNIS meerkeuze hieronder
    Extra momenten   { titel, tekst }   (verschijnen vlak voor de puzzel)
    Muziek ronde     LIEDJES hieronder, bestanden in assets/muziek/
@@ -212,16 +212,16 @@
   ];
 
   const FILMS = [
-    { title: "Avengers: Endgame", year: "2019", gross: "2,94 mrd" },
-    { title: "Avatar", year: "2009", gross: "2,92 mrd" },
-    { title: "Spider-Man: Brand New Day", year: "2026", gross: "2,52 mrd" },
-    { title: "Avatar: The Way of Water", year: "2022", gross: "2,33 mrd" },
-    { title: "Ne Zha 2", year: "2025", gross: "2,27 mrd" },
-    { title: "Titanic", year: "1997", gross: "2,26 mrd" },
-    { title: "Star Wars: The Force Awakens", year: "2015", gross: "2,07 mrd" },
-    { title: "Avengers: Infinity War", year: "2018", gross: "2,05 mrd" },
-    { title: "Spider-Man: No Way Home", year: "2021", gross: "1,92 mrd" },
-    { title: "Zootopia 2", year: "2025", gross: "1,87 mrd" },
+    { title: "Avengers: Endgame", year: "2019", gross: "€ 2,752 mrd" },
+    { title: "Avatar", year: "2009", gross: "€ 2,734 mrd" },
+    { title: "Spider-Man: Brand New Day", year: "2026", gross: "€ 2,376 mrd" },
+    { title: "Avatar: The Way of Water", year: "2022", gross: "€ 2,183 mrd" },
+    { title: "Ne Zha 2", year: "2025", gross: "€ 2,123 mrd" },
+    { title: "Titanic", year: "1997", gross: "€ 2,118 mrd" },
+    { title: "Star Wars: The Force Awakens", year: "2015", gross: "€ 1,937 mrd" },
+    { title: "Avengers: Infinity War", year: "2018", gross: "€ 1,919 mrd" },
+    { title: "Spider-Man: No Way Home", year: "2021", gross: "€ 1,797 mrd" },
+    { title: "Zootopia 2", year: "2025", gross: "€ 1,749 mrd" },
   ];
 
   const REFLEX = [
@@ -234,66 +234,57 @@
   ];
 
   const DICHTSTBIJ = [
-    { vraag: "Hoeveel weegt een doorsnee stapelwolk?", antwoord: "500.000", eenheid: "kilo", extra: "Een typische cumulus. Ongeveer, niet tot op de gram." },
-    { vraag: "Hoe ver staat de maan gemiddeld van de aarde?", antwoord: "384.400", eenheid: "kilometer", extra: "De afstand schommelt. Dit is het gemiddelde." },
-    { vraag: "Hoe hoog is de Eiffeltoren, antenne meegerekend?", antwoord: "330", eenheid: "meter", extra: "Zonder antenne is ze lager." },
-    { vraag: "In welk jaar vertrok de allereerste sms?", antwoord: "1992", eenheid: "", extra: "3 december 1992. De tekst was Merry Christmas." },
-    { vraag: "Hoeveel gouden olympische medailles won Michael Phelps?", antwoord: "23", eenheid: "keer goud", extra: "28 medailles in totaal. De vraag is goud." },
-    { vraag: "Hoeveel km² meet België?", antwoord: "30.689", eenheid: "km²", extra: "De totale oppervlakte van het land." },
+    { vraag: "Hoeveel weegt een doorsnee stapelwolk?", antwoord: "500.000", eenheid: "kilo" },
+    { vraag: "Hoe ver staat de maan gemiddeld van de aarde?", antwoord: "384.400", eenheid: "kilometer" },
+    { vraag: "Hoe hoog is de Eiffeltoren, antenne meegerekend?", antwoord: "330", eenheid: "meter" },
+    { vraag: "In welk jaar vertrok de allereerste sms?", antwoord: "1992", eenheid: "" },
+    { vraag: "Hoeveel gouden olympische medailles won Michael Phelps?", antwoord: "23", eenheid: "keer goud" },
+    { vraag: "Hoeveel km² meet België?", antwoord: "30.689", eenheid: "km²" },
   ];
 
   const SOLO = [
     {
       id: "burrito",
       title: "Burrito slapbattle",
-      skill: "Vrolijke bij",
+      skill: "Lachebek",
       blurb: "Ruzie los je op zonder handen.",
-      trap: "Jullie kozen de vrolijke bij.",
-      lead: "Twee spelers, twee burrito's. Loslaten is verliezen.",
       video: "assets/slap/battle.mp4?v=5",
     },
     {
       id: "worst",
       title: "Het worstje",
-      skill: "Tafelmanieren",
+      skill: "Snacker",
       blurb: "Mes, vork, servet. Nooit met je handen.",
-      trap: "Jullie kozen de keurige.",
-      lead: "Vast rond de taille. Handen op de rug. Eet je een weg naar de knoop.",
       video: "assets/worstje/actie.mp4",
     },
     {
       id: "adem",
       title: "Eén adem",
-      skill: "De fluisteraar",
+      skill: "Pyromaan",
       blurb: "Een kaarsje doof je zacht, van heel dichtbij.",
-      trap: "Jullie kozen de fluisteraar.",
-      lead: "Tien kaarsjes. Eén teug. Wie de meeste dooft, wint.",
-      fine: "Haar uit het gezicht.",
       video: "assets/kaars/blazen.mp4?v=3",
     },
     {
       id: "toren",
       title: "Toren bouwen",
-      skill: "Toren bouwen",
+      skill: "Geen hoogtevrees",
       blurb: "Hoe hoger, hoe beter.",
-      trap: "Jullie kozen toren bouwen.",
-      lead: "Bouw de hoogste toren. Wie het hoogst komt, wint.",
     },
   ];
 
   const TEAM = [
     {
-      title: "Cola, ontmoet Mentos",
+      title: "Cola meets Mentos",
       boom: true,
       lead: "Om de beurt een Mentos in een fles.",
       fine: "Tot iemand per ongeluk de cola heeft. Die verliest.",
     },
     {
-      title: "Wat is de echte",
+      title: "Cola, Pepsi, ... Wie kan ze correct benoemen?",
       lead: "Cola proeven. Eén glas is echt. Wijs het aan.",
     },
     {
-      title: "Wie heeft wat",
+      title: "Pokerface, kan jij verbergen dat je net iets anders dan water kreeg?",
       lead: "Iedereen een glas. Bijna allemaal hetzelfde.",
       fine: "Zout of suiker in het water. Of water, en één vodka.",
     },
@@ -307,7 +298,7 @@
     theme: "ember",
     transition: "bloom",
     round: "Open",
-    kicker: "Vanavond",
+    kicker: "",
     title: "Quiz",
     year: "2026",
     hosts: ["Romi", "Robin", "Thibaut"],
@@ -329,7 +320,6 @@
     round: "1V1",
     kicker: "Ronde 01",
     title: "Eén tegen één",
-    lead: "Vier duels, kies wijs.",
     watermark: "01",
   });
 
@@ -337,7 +327,6 @@
     layout: "lineup",
     theme: "ocean",
     round: "1V1",
-    kicker: "Verdeel",
     title: "Wie neemt wat",
     categories: [
       { id: "sport", title: "Sport" },
@@ -354,11 +343,7 @@
     duel: "sport",
     kicker: "Sport",
     title: "Hoeveel olympische disciplines ken jij?",
-    steps: [
-      "Schat in hoeveel je er kent.",
-      "De hoogste inschatting mag starten.",
-      "Haal je het: 10 punten. Anders 5 voor de ander.",
-    ],
+    fine: "Schat in hoeveel je er kent. De hoogste inschatting mag starten.",
   });
 
   add({
@@ -381,10 +366,10 @@
     swap: true,
     kicker: "Film",
     title: "De tien films die het meest opbrachten.",
-    lead: "Wereldwijd. De kassa, niet kritiek.",
+    lead: "Wereldwijd.",
     listKind: "ranks",
     items: FILMS,
-    footer: "Wereldwijde opbrengst in dollar, afgerond. Stand 25 oktober 2026.",
+    footer: "Wereldwijde opbrengst in euro, afgerond. Stand 26 december 2026.",
   });
 
   add({
@@ -394,7 +379,7 @@
     duel: "aardrijkskunde",
     kicker: "Aardrijkskunde",
     title: "Buurlanden.",
-    lead: "Starten met België. Om de beurt een buurland. Wie niets meer weet, verliest de ronde.",
+    lead: "Start met België. Om de beurt. Wie niets meer weet, is af.",
   });
 
   add({
@@ -404,7 +389,6 @@
     duel: "reflex",
     kicker: "Algemene kennis",
     title: "Pak het flesje.",
-    lead: "Als je het weet, grijp je. Eerste hand, juist antwoord.",
   });
 
   REFLEX.forEach(([vraag, antwoord], i) => {
@@ -425,20 +409,18 @@
     layout: "section",
     theme: "pulp",
     transition: "bloom",
-    round: "Alleen",
-    kicker: "Ronde 02",
-    title: "Alleen",
-    lead: "Vier opdrachten. Eén persoon per team.",
+    round: "Challenges",
+    kicker: "DOE",
+    title: "Challenges",
     watermark: "02",
   });
 
   add({
     layout: "lineup",
     theme: "pulp",
-    round: "Alleen",
-    kicker: "Verdeel",
-    title: "Wie doet het",
-    lead: "Eén persoon per team. Die namen staan daarna op de opdracht.",
+    round: "Challenges",
+    title: "Kies wijs",
+    lead: "Je vaardigt 1 iemand af voor een challenge.",
     categories: SOLO.map((item) => ({ id: item.id, title: item.skill })),
   });
 
@@ -446,10 +428,9 @@
     add({
       layout: "question",
       theme: "pulp",
-      round: "Alleen",
+      round: "Challenges",
       duel: item.id,
       trap: item.trap,
-      kicker: `Alleen · ${pad(i + 1)}`,
       title: item.title,
       lead: item.lead || "",
       fine: item.fine || "",
@@ -460,25 +441,20 @@
   });
 
   add({
-    layout: "section",
+    layout: "question",
     theme: "pulp",
-    transition: "bloom",
-    round: "Samen",
-    kicker: "Ronde 03",
-    title: "Samen",
-    lead: "Drie opdrachten. Het hele team.",
-    watermark: "03",
+    round: "Challenges",
+    title: "Team tegen team",
   });
 
   TEAM.forEach((item, i) => {
     add({
       layout: "question",
       theme: "pulp",
-      round: "Samen",
-      kicker: `Samen · ${pad(i + 1)}`,
+      round: "Challenges",
       title: item.title,
       boom: Boolean(item.boom),
-      watermark: pad(i + 1),
+      watermark: pad(SOLO.length + i + 1),
     });
   });
 
@@ -487,10 +463,9 @@
     theme: "violet",
     transition: "bloom",
     round: "Geluid",
-    kicker: "Ronde 04",
-    title: "Geluiden",
-    lead: "Eerst horen. Daarna pas zien.",
-    watermark: "04",
+    kicker: "Ronde 03",
+    title: "Wat hoor je?",
+    watermark: "03",
   });
 
   GELUID.forEach((item, i) => {
@@ -517,10 +492,10 @@
     theme: "acid",
     transition: "bloom",
     round: "Kennis",
-    kicker: "Ronde 05",
+    kicker: "Ronde 04",
     title: "Kennis",
-    lead: "Meerkeuze. Eén juist antwoord.",
-    watermark: "05",
+    lead: "Meerkeuze.",
+    watermark: "04",
   });
 
   KENNIS.forEach((item, i) => {
@@ -542,19 +517,10 @@
     theme: "gold",
     transition: "bloom",
     round: "Dichtstbij",
-    kicker: "Ronde 06",
+    kicker: "Ronde 05",
     title: "Dichtstbij",
-    lead: "Niet weten. Raden. Het dichtste cijfer wint.",
-    watermark: "06",
-  });
-
-  add({
-    layout: "question",
-    theme: "gold",
-    round: "Dichtstbij",
-    kicker: "De regel",
-    title: "Schrijf één getal.",
-    lead: "Dichtst bij het antwoord wint.",
+    lead: "Het dichtste cijfer wint.",
+    watermark: "05",
   });
 
   DICHTSTBIJ.forEach((item, i) => {
@@ -578,10 +544,10 @@
     theme: "news",
     transition: "bloom",
     round: "Muziek",
-    kicker: "Ronde 07",
+    kicker: "Ronde 06",
     title: "Muziek",
-    lead: "Om de beurt. Korte snipper. Welk nummer is het?",
-    watermark: "07",
+    lead: "Om de beurt.",
+    watermark: "06",
   });
 
   const liedjes = [];
@@ -622,33 +588,47 @@
   });
 
   add({
+    layout: "question",
+    theme: "acid",
+    transition: "bloom",
+    round: "AI-foto",
+    kicker: "AI-foto",
+    title: "Heb je goed opgelet?",
+    lead: "Wie zag je doorheen de quiz verschijnen als welk dier, en in welke volgorde?",
+  });
+
+  add({
     layout: "finale",
     theme: "paper",
     transition: "bloom",
     round: "Einde",
     kicker: "Einde",
     title: "Dat was hem.",
-    lead: "Tot de volgende.",
     music: true,
   });
 
-  const fotoPool = AI.slice();
-  for (let i = fotoPool.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [fotoPool[i], fotoPool[j]] = [fotoPool[j], fotoPool[i]];
-  }
-  fotoPool.forEach((src) => {
-    const min = 3;
-    const max = Math.max(min, slides.length - 1);
-    const at = min + Math.floor(Math.random() * (max - min));
-    slides.splice(at, 0, {
-      layout: "photo",
-      theme: "acid",
-      bare: true,
-      src,
-      music: true,
+  const fotoNaRonde = ["1V1", "Challenges", "Geluid", "Dichtstbij"];
+  fotoNaRonde
+    .map((round, i) => {
+      let at = -1;
+      slides.forEach((slide, index) => {
+        if (slide.round === round) at = index;
+      });
+      return { at, src: AI[i] };
+    })
+    .filter((item) => item.at >= 0 && item.src)
+    .sort((a, b) => b.at - a.at)
+    .forEach((item) => {
+      slides.splice(item.at + 1, 0, {
+        layout: "photo",
+        theme: "acid",
+        bare: true,
+        kicker: "AI-foto",
+        title: "AI-foto",
+        src: item.src,
+        music: true,
+      });
     });
-  });
 
   const musicLayouts = new Set(["poster", "teams", "section", "lineup", "photo", "finale"]);
   slides.forEach((slide) => {

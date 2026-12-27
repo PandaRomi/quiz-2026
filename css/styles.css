@@ -220,6 +220,10 @@ body.is-light .slide.active::after {
   max-width: 11ch;
 }
 
+.title.is-long {
+  max-width: 26ch;
+}
+
 .layout-poster .title {
   max-width: none;
   font-family: var(--sans);
@@ -500,22 +504,23 @@ body.is-light .slide.active::after {
 }
 
 .layout-lineup .inner {
-  padding-top: clamp(64px, 8vh, 84px);
-  padding-bottom: clamp(70px, 8vh, 88px);
+  padding-top: clamp(76px, 11vh, 112px);
+  padding-bottom: clamp(84px, 12vh, 120px);
 }
 
 .lineup {
-  width: min(100%, 92vw);
-  margin-top: 16px;
+  width: min(100%, 52rem);
+  margin-top: 28px;
+  margin-inline: auto;
   text-align: left;
 }
 
 .duel-row {
   display: grid;
   grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 8px 28px;
+  gap: 10px 28px;
   align-items: center;
-  padding: 12px 0;
+  padding: 16px 0;
   border-top: 1px solid var(--line);
 }
 
@@ -550,28 +555,37 @@ body.is-light .slide.active::after {
   letter-spacing: 0.14em;
 }
 
-.picks {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 8px;
-  min-width: 0;
-}
-
-.picks button {
+.pick {
+  appearance: none;
+  width: min(100%, 14rem);
   border: 1px solid var(--line);
-  background: transparent;
+  background:
+    color-mix(in srgb, var(--text) 6%, transparent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23f7f1e8' fill-opacity='.7' d='M1.1.8 6 5.7 10.9.8 12 1.9 6 7.9 0 1.9z'/%3E%3C/svg%3E")
+    no-repeat right 0.9rem center / 0.75rem;
   border-radius: 999px;
-  padding: 0.38em 0.72em;
-  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  padding: 0.48em 2.2em 0.48em 0.95em;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
   line-height: 1.2;
   cursor: pointer;
-  white-space: nowrap;
+  color: var(--text);
 }
 
-.picks button.is-on {
-  background: var(--team);
+.pick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pick.is-on {
+  background-color: var(--team);
   border-color: transparent;
   color: #140e0b;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23140e0b' d='M1.1.8 6 5.7 10.9.8 12 1.9 6 7.9 0 1.9z'/%3E%3C/svg%3E");
+}
+
+.pick option {
+  color: #140e0b;
+  background: #f7f1e8;
 }
 
 .match {
@@ -596,12 +610,12 @@ body.is-light .slide.active::after {
   font-size: clamp(1.2rem, 2.2vw, 1.6rem);
 }
 
-.lineup.is-long { margin-top: 12px; }
-.lineup.is-long .duel-row { padding: 6px 0; gap: 4px 16px; }
+.lineup.is-long { margin-top: 18px; }
+.lineup.is-long .duel-row { padding: 10px 0; gap: 8px 16px; }
 .lineup.is-long .duel-row h2 { font-size: clamp(1.2rem, 1.8vw, 1.45rem); }
 .lineup.is-long .duel-row p { margin-top: 1px; font-size: 0.8rem; }
 .lineup.is-long .side-no { margin-bottom: 4px; }
-.lineup.is-long .picks button { padding: 4px 9px; font-size: 0.84rem; }
+.lineup.is-long .pick { padding: 0.38em 1.8em 0.38em 0.8em; font-size: 0.95rem; }
 
 .layout-lineup .title { font-size: clamp(2.4rem, 5vw, 4.2rem); }
 
@@ -747,7 +761,7 @@ body.is-light .slide.active::after {
   line-height: 1.12;
 }
 
-.slide.is-swap .secret.is-list .ranks .g { min-width: 4.6em; }
+.slide.is-swap .secret.is-list .ranks .g { min-width: 7.2em; }
 
 .slide.is-swap .secret.is-list .foot {
   margin-top: 0.15em;
@@ -982,7 +996,7 @@ body.is-light .slide.active::after {
 
 .ranks .n { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 600; }
 .ranks .y, .ranks .g { color: var(--muted); font-variant-numeric: tabular-nums; }
-.ranks .g { min-width: 6.5rem; text-align: right; }
+.ranks .g { min-width: 8.4rem; text-align: right; }
 
 .cheat {
   display: grid;
@@ -1168,7 +1182,8 @@ body.is-light .slide.active::after {
 .layout-photo.is-bare .stage.is-bare img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   transform: none;
 }
 

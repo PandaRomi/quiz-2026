@@ -158,6 +158,7 @@ function slideName(slide) {
 
   function renderQuestion(slide) {
     const short = slide.title.length < 32;
+    const long = !short && slide.title.length >= 60;
     let media = "";
     if (slide.video) {
       media = `<div class="stage is-inline is-video"><video class="shot" data-src="${esc(slide.video)}" playsinline preload="auto" disablepictureinpicture></video><div class="placeholder"><span>Beeld volgt</span></div></div>`;
@@ -168,7 +169,7 @@ function slideName(slide) {
       ${kicker(slide)}
       ${renderMatch(slide)}
       ${slide.trap ? `<p class="trap">${esc(slide.trap)}</p>` : ""}
-      <h1 class="title${short ? " is-short" : ""}">${esc(slide.title)}</h1>
+      <h1 class="title${short ? " is-short" : ""}${long ? " is-long" : ""}">${esc(slide.title)}</h1>
       ${media}
       ${slide.lead ? `<p class="lead">${esc(slide.lead)}</p>` : ""}
       ${renderChoices(slide.choices)}
@@ -297,12 +298,10 @@ function slideName(slide) {
       .map(
         (team, i) => `<div class="side" style="--team:${team.color}">
           <span class="side-no">${pad(i + 1)}</span>
-          <div class="picks">${team.names
-            .map(
-              (name) =>
-                `<button type="button" data-action="pick" data-duel="__ID__" data-side="${team.id}" data-name="${esc(name)}">${esc(name)}</button>`
-            )
-            .join("")}</div>
+          <select class="pick" data-duel="__ID__" data-side="${team.id}" aria-label="Team ${i + 1}">
+            <option value="">Kies…</option>
+            ${team.names.map((name) => `<option value="${esc(name)}">${esc(name)}</option>`).join("")}
+          </select>
         </div>`
       )
       .join("");
@@ -755,10 +754,12 @@ function slideName(slide) {
     const items = QUIZ.slides
       .map((slide, i) => {
         const mark = (QUIZ.themes[slide.theme] || QUIZ.themes.ember).accent;
+        const head = slide.kicker || slide.round || "Slide";
+        const name = slideName(slide);
         return `<button type="button" data-jump="${i}" class="${i === index ? "is-on" : ""}" style="--mark:${mark}">
           <em>${pad(i + 1)}</em>
-          <strong>${esc(slide.kicker || slide.round || "Slide")}</strong>
-          <span>${esc(slideName(slide))}</span>
+          ${name !== head ? `<strong>${esc(head)}</strong>` : ""}
+          <span>${esc(name)}</span>
         </button>`;
       })
       .join("");
@@ -804,10 +805,10 @@ function slideName(slide) {
   }
 
   function paintDuels() {
-    document.querySelectorAll("[data-action='pick']").forEach((button) => {
-      const on = duels[button.dataset.duel] && duels[button.dataset.duel][button.dataset.side] === button.dataset.name;
-      button.classList.toggle("is-on", on);
-      button.setAttribute("aria-pressed", on ? "true" : "false");
+    document.querySelectorAll("select.pick").forEach((select) => {
+      const name = (duels[select.dataset.duel] && duels[select.dataset.duel][select.dataset.side]) || "";
+      if (select.value !== name) select.value = name;
+      select.classList.toggle("is-on", Boolean(name));
     });
     document.querySelectorAll("[data-duelists]").forEach((el) => {
       const pick = duels[el.dataset.duelists] || {};
@@ -970,10 +971,9 @@ function slideName(slide) {
     root.querySelector(".recall-misses").append(miss);
   }
 
-  function pickDuel(button) {
-    const { duel, side, name } = button.dataset;
+  function setDuel(duel, side, name) {
     if (!duels[duel] || !side) return;
-    duels[duel][side] = duels[duel][side] === name ? "" : name;
+    duels[duel][side] = name || "";
     localStorage.setItem("quiz2026-duels", JSON.stringify(duels));
     paintDuels();
   }
@@ -990,7 +990,7 @@ function slideName(slide) {
       }
     } else if (action === "play") togglePlay(el);
     else if (action === "snippet") snippet.play(el);
-    else if (action === "pick") pickDuel(el);
+    else if (action === "pick") setDuel(el.dataset.duel, el.dataset.side, el.dataset.name);
     else if (action === "help") toggle(action);
     else if (action === "overview") {
       const overview = document.getElementById("overview");
@@ -1364,7 +1364,7 @@ function slideName(slide) {
         onAction(action);
         return;
       }
-      if (event.target.closest("video, a, .panel, .sheet, .recall")) return;
+      if (event.target.closest("video, a, .panel, .sheet, .recall, .lineup, select")) return;
       if (deck.contains(event.target)) forward();
     });
 
@@ -1379,7 +1379,7 @@ function slideName(slide) {
         toggle("help");
         return;
       }
-      if (event.target.closest("input, textarea")) return;
+      if (event.target.closest("input, textarea, select")) return;
       const key = event.key.toLowerCase();
       if (key === "o") {
         const overview = document.getElementById("overview");
@@ -1420,7 +1420,17 @@ function slideName(slide) {
       else if (form.classList.contains("recall-guess")) commitGuess(form);
     };
 
+    deck.addEventListener("change", (event) => {
+      const select = event.target.closest("select.pick");
+      if (!select) return;
+      setDuel(select.dataset.duel, select.dataset.side, select.value);
+    });
+
     deck.addEventListener("submit", (event) => {
+      if (event.target.closest(".lineup")) {
+        event.preventDefault();
+        return;
+      }
       if (!event.target.closest(".recall")) return;
       event.preventDefault();
       submitRecall(event.target);
