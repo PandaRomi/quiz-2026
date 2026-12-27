@@ -108,9 +108,9 @@
       antwoord: "Jupiter",
     },
     {
-      vraag: "In welk land staat de Machu Picchu?",
-      keuzes: ["Chili", "Bolivia", "Peru", "Ecuador"],
-      antwoord: "Peru",
+      vraag: "Welke oude beschaving bouwde Machu Picchu?",
+      keuzes: ["De Maya's", "De Azteken", "De Inca's"],
+      antwoord: "De Inca's",
     },
     {
       vraag: "Wat is de chemische formule van tafelzout?",
@@ -123,14 +123,24 @@
       antwoord: "Antwerpen",
     },
     {
-      vraag: "Hoeveel tanden heeft een volwassen mens normaal?",
-      keuzes: ["28", "30", "32", "36"],
+      vraag: "Hoeveel botten heeft een volwassen mens gemiddeld?",
+      keuzes: ["186", "206", "226"],
+      antwoord: "206",
+    },
+    {
+      vraag: "Hoeveel tanden heeft een volwassen mens normaal gezien, inclusief wijsheidstanden?",
+      keuzes: ["28", "30", "32"],
       antwoord: "32",
     },
     {
-      vraag: "Welke componist werd doof maar bleef componeren?",
-      keuzes: ["Mozart", "Bach", "Beethoven", "Vivaldi"],
-      antwoord: "Beethoven",
+      vraag: "Welke druivensoort wordt traditioneel gebruikt voor de rode Bourgognewijnen?",
+      keuzes: ["Merlot", "Cabernet Sauvignon", "Pinot Noir"],
+      antwoord: "Pinot Noir",
+    },
+    {
+      vraag: "Welke Belgische schilder wordt beschouwd als een van de belangrijkste vertegenwoordigers van het surrealisme?",
+      keuzes: ["James Ensor", "René Magritte", "Paul Delvaux"],
+      antwoord: "René Magritte",
     },
   ];
 
@@ -510,6 +520,17 @@
       choices: item.keuzes,
       number: item.antwoord,
     });
+  });
+
+  add({
+    layout: "question",
+    theme: "acid",
+    round: "Kennis",
+    confirm: true,
+    swap: true,
+    kicker: "Bonus",
+    title: "Wie won onterecht Mijn restaurant 2026?",
+    number: "FUCKING OOSTENDE",
   });
 
   add({
