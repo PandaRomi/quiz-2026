@@ -94,7 +94,7 @@
   const KENNIS = [
     {
       vraag: "Welk land heeft de meeste buurlanden?",
-      keuzes: ["China", "Rusland", "Brazilië", "Duitsland"],
+      keuzes: ["China", "Brazilië", "Duitsland"],
       antwoord: "China",
     },
     {
