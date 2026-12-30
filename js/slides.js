@@ -258,7 +258,7 @@
       title: "Burrito slapbattle",
       skill: "Lachebek",
       blurb: "Ruzie los je op zonder handen.",
-      video: "assets/slap/battle.mp4?v=5",
+      video: "assets/slap/battle.mp4?v=7",
     },
     {
       id: "worst",
