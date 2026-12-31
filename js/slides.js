@@ -74,14 +74,13 @@
     "IMG_3660",
     "IMG_3662",
     "IMG_3664",
-    "IMG_3665",
+    "IMG_4779",
     "IMG_3670",
     "IMG_3671",
     "IMG_3678",
     "IMG_3680",
     "IMG_3682",
   ].map((name) => ({ bestand: `assets/geluid/mp4/${name}.mp4`, antwoord: "" }));
-  GELUID[3].bestand += "?v=2";
   GELUID[8].bestand += "?v=2";
 
   const AI = [
@@ -483,15 +482,7 @@
       layout: "listen",
       theme: "violet",
       round: "Geluid",
-      confirm: true,
       kicker: "",
-      title: `Geluid ${pad(i + 1)}`,
-      src: item.bestand,
-    });
-    add({
-      layout: "proof",
-      theme: "violet",
-      round: "Geluid",
       title: `Geluid ${pad(i + 1)}`,
       src: item.bestand,
     });
@@ -567,7 +558,6 @@
     round: "Muziek",
     kicker: "Ronde 06",
     title: "Muziek",
-    lead: "Om de beurt.",
     watermark: "06",
   });
 

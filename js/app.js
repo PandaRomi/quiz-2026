@@ -240,10 +240,17 @@ function slideName(slide) {
       ${kicker(slide)}
       <h1 class="title is-short">${esc(slide.title)}</h1>
       <div class="wave" aria-hidden="true">${bars}</div>
-      <button class="play" type="button" data-action="play" aria-label="Geluid afspelen"><i class="play-icon"></i></button>
+      <div class="listen-controls">
+        <button class="play" type="button" data-action="play" aria-label="Geluid afspelen"><i class="play-icon"></i></button>
+        <button class="see" type="button" data-action="see" aria-label="Luisteren met beeld">
+          <svg class="see-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2.2 12S6.1 5.6 12 5.6 21.8 12 21.8 12 17.9 18.4 12 18.4 2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+        </button>
+      </div>
       <p class="miss">Nog geen bestand. Speel het geluid af vanaf je toestel.</p>
-      <video class="ghost" data-src="${esc(slide.src)}" preload="metadata" playsinline></video>
-      <p class="ask" aria-hidden="true">?</p>
+      <video class="ghost shot" data-src="${esc(slide.src)}" preload="auto" playsinline disablepictureinpicture></video>
     `;
   }
 
@@ -398,7 +405,7 @@ function slideName(slide) {
     const gated = slide.gated ? " is-gated" : "";
     const swap = slide.swap ? " is-swap" : "";
     const bare = slide.bare ? " is-bare" : "";
-    const film = !slide.bare && slide.layout !== "snippet" && slide.layout !== "photo" && Boolean(slide.video || slide.src);
+    const film = !slide.bare && slide.layout !== "snippet" && slide.layout !== "photo" && slide.layout !== "listen" && slide.layout !== "proof" && Boolean(slide.video || slide.src);
     return `<section class="slide layout-${slide.layout}${gated}${swap}${bare}${pending}" data-i="${i}" data-gated="${slide.gated ? "true" : "false"}" data-confirm="${slide.confirm ? "true" : "false"}" data-swap="${slide.swap ? "true" : "false"}" data-boom="${slide.boom ? "true" : "false"}" data-music="${slide.music ? "true" : "false"}" data-film="${film ? "true" : "false"}" data-transition="${slide.transition || "fade"}" style="${themeStyle(slide.theme)}">
       <div class="mesh" aria-hidden="true"></div>
       ${slide.watermark ? `<div class="watermark" aria-hidden="true">${esc(slide.watermark)}</div>` : ""}
@@ -632,7 +639,7 @@ function slideName(slide) {
       prev.classList.add("leaving");
       prev.querySelectorAll("video").forEach((video) => video.pause());
     }
-    next.classList.remove("no-anim", "revealed", "is-asking", "is-film");
+    next.classList.remove("no-anim", "revealed", "is-asking", "is-film", "is-seeing");
     if (next.dataset.gated === "true") next.classList.add("is-gated");
     syncSwap(next);
     next.classList.add("active");
@@ -652,7 +659,7 @@ function slideName(slide) {
     syncMusic(next);
     window.setTimeout(() => {
       if (prev) {
-        prev.classList.remove("leaving", "revealed", "is-asking", "is-film");
+        prev.classList.remove("leaving", "revealed", "is-asking", "is-film", "is-seeing");
         if (prev.dataset.gated === "true") prev.classList.add("is-gated");
         syncSwap(prev);
       }
@@ -664,7 +671,7 @@ function slideName(slide) {
     if (!slide || (slide.dataset.swap !== "true" && slide.dataset.confirm !== "true")) return;
     const open = slide.classList.contains("revealed");
     const asking = slide.classList.contains("is-asking") && !open;
-    slide.querySelectorAll(":scope > .inner > :not(.ask):not(.secret)").forEach((el) => {
+    slide.querySelectorAll(":scope > .inner > :not(.ask):not(.secret):not(.listen-controls)").forEach((el) => {
       if (asking || open) el.setAttribute("aria-hidden", "true");
       else el.removeAttribute("aria-hidden");
     });
@@ -687,6 +694,10 @@ function slideName(slide) {
     const wheel = slide && slide.querySelector(".wheel");
     if (wheel && !wheel.classList.contains("is-done")) {
       spinNext(slide);
+      return;
+    }
+    if (slide && slide.classList.contains("layout-listen") && slide.classList.contains("is-seeing")) {
+      show(index + 1);
       return;
     }
     if (slide && slide.dataset.film === "true" && !slide.classList.contains("is-film")) {
@@ -989,6 +1000,7 @@ function slideName(slide) {
         slide.classList.add("revealed");
       }
     } else if (action === "play") togglePlay(el);
+    else if (action === "see") revealListen(el);
     else if (action === "snippet") snippet.play(el);
     else if (action === "pick") setDuel(el.dataset.duel, el.dataset.side, el.dataset.name);
     else if (action === "help") toggle(action);
@@ -1029,6 +1041,29 @@ function slideName(slide) {
       }
       el.src = el.dataset.src;
     });
+  }
+
+  function revealListen(button) {
+    const slide = button.closest(".slide");
+    if (!slide || !slide.classList.contains("layout-listen")) return;
+    slide.classList.remove("is-asking");
+    slide.classList.add("is-seeing");
+    syncSwap(slide);
+    const video = slide.querySelector("video");
+    if (!video) return;
+    const start = () => {
+      if (!slide.classList.contains("active") || !slide.classList.contains("is-seeing")) return;
+      video.muted = false;
+      video.currentTime = 0;
+      video.play().catch(() => {
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+    };
+    if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src;
+    if (video.readyState >= 2) start();
+    else video.addEventListener("loadeddata", start, { once: true });
+    holdSwap();
   }
 
   function playProof(slideEl) {

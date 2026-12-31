@@ -768,7 +768,7 @@ body.is-light .slide.active::after {
   font-size: clamp(0.82rem, 1.45vh, 1.05rem);
 }
 
-.layout-listen.is-asking .inner > :not(.ask) {
+.layout-listen.is-asking .inner > :not(.ask):not(.listen-controls) {
   opacity: 0;
   pointer-events: none;
   animation: none;
@@ -780,7 +780,7 @@ body.is-light .slide.active::after {
   animation: none;
 }
 
-.slide.active.layout-listen.is-asking:not(.leaving) .inner > :not(.ask) {
+.slide.active.layout-listen.is-asking:not(.leaving) .inner > :not(.ask):not(.listen-controls) {
   animation: fadeOut 0.5s ease forwards;
 }
 
@@ -1134,6 +1134,83 @@ body.is-light .slide.active::after {
   background:
     linear-gradient(var(--text), var(--text)) left / 5px 100% no-repeat,
     linear-gradient(var(--text), var(--text)) right / 5px 100% no-repeat;
+}
+
+.listen-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.see {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.see:hover { border-color: var(--accent); color: var(--accent); }
+
+.see-icon {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.layout-listen.is-asking .listen-controls .play {
+  display: none;
+}
+
+.layout-listen.is-asking .listen-controls {
+  position: fixed;
+  left: 50%;
+  right: auto;
+  bottom: clamp(92px, 13vh, 128px);
+  z-index: 7;
+  transform: translateX(-50%);
+  animation: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.layout-listen.is-seeing .inner {
+  padding: 0;
+  overflow: hidden;
+}
+
+.layout-listen.is-seeing .inner > :not(.ghost) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+}
+
+.layout-listen.is-seeing .ghost {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  left: 0;
+  right: 0;
+  opacity: 1;
+  object-fit: contain;
+  object-position: center;
+  background: #000;
+  pointer-events: none;
+}
+
+.layout-listen.is-seeing .mesh,
+.layout-listen.is-seeing::after {
+  opacity: 0;
 }
 
 .miss { display: none; margin-top: 16px; color: var(--muted); }
@@ -1715,7 +1792,7 @@ kbd {
   .slide.active { opacity: 1; visibility: visible; }
   .slide.is-swap.is-asking:not(.revealed) .inner > :not(.ask):not(.secret) { opacity: 0; visibility: hidden; }
   .slide.is-swap.is-asking:not(.revealed) .ask { opacity: 1; visibility: visible; }
-  .layout-listen.is-asking .inner > :not(.ask) { opacity: 0; visibility: hidden; }
+  .layout-listen.is-asking .inner > :not(.ask):not(.listen-controls) { opacity: 0; visibility: hidden; }
   .layout-listen.is-asking .ask { opacity: 1; visibility: visible; }
   .slide.is-swap.revealed .inner > :not(.secret) { opacity: 0; visibility: hidden; }
   .slide.is-swap.revealed .secret { opacity: 1; visibility: visible; }
